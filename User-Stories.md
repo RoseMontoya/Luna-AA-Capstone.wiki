@@ -30,7 +30,19 @@
              * So that I can easily log out to keep my information secure.
 
 ## Entry
-* As a logged-in user, I want to easily find where I can add a new entry.
+### Creating a new entry
+* As a logged-in user, I should be able to add a new entry for the current day, or for a previous day, so that I can keep track of my trackers.
+   * I want to easily find where I can add a new entry.
+   * I want the flexibility to choose if it is a single marker (like went on walk, had period, ate sugar) or if it's a scale (happiness level, overall anxiety, energy).
+   * I want the ability to customize the colors of markers, or chose from preset themes.
+
+### Updating an entry
+* As a logged-in user, I want to be able to modify a past entry, so I can keep on top of any changes that might have occurred.
+
+### Viewing an entry
+
+     
+
 
 ## Tracker 
-* As a logged-in user, 
+* As a logged-in user, I should be able to add a new item to keep track of, so that I have the flexibly to track the things that are important to me. 
