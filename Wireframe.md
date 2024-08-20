@@ -12,6 +12,8 @@
 
 
 ## Modal to add new entry
+<img width="202" alt="Screenshot 2024-08-20 at 1 50 37 PM" src="https://github.com/user-attachments/assets/bd92be50-3495-4e09-b5ab-0e1443009272">
+
 
 ## Create Entry
 
