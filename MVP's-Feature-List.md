@@ -1,6 +1,6 @@
 # MVP's Feature List
 ## Feature one: Tracker
-* User should be able to create, read, update and delete a item they are tracking.
+* User should be able to create, read, update and delete an activity(i.e. playing guitar, meditate, work out) or level(ie energy, happiness, anxiety) they are tracking.
 
 ## Feature two: Daily Info
 * User should be able to create, read, update and delete information for any of their trackers. 
