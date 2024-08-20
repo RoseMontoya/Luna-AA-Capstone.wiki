@@ -1,4 +1,4 @@
-# Frontend
+# Frontend Routes
 ### Landing Page
    `/`
 ### All entries
