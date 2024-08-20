@@ -2,8 +2,8 @@
 ## Feature one: Tracker
 * User should be able to create, read, update and delete an activity(i.e. playing guitar, meditate, work out) or level(ie energy, happiness, anxiety) they are tracking.
 
-## Feature two: Daily Info
-* User should be able to create, read, update and delete information for any of their trackers. 
+## Feature two: Entry
+* User should be able to create, read, update and delete information for any of their entries.
 
 ## Feature three: Mood Chart
 * User should able to view chart and update the trackers being shown, as well as the time frame (days, weeks, months, years).
