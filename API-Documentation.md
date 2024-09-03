@@ -87,7 +87,7 @@
 
 
 ### Restore User
-     - **Request:**
+- **Request:**
   * **Method:** GET
   * **URL:** `/api/session`
   * **Body:** none
@@ -122,10 +122,95 @@
     ```
 
 ### Sign up User
-   POST `/api/users`
+- **Request:**
+  * **Method:** POST
+  * **URL:** `/api/users`
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    {
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "password": "secret password"
+    }
+    ```
+
+- **Successful Response:**
+  * **Status Code:** 200
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Smith",
+        "email": "john.smith@gmail.com",
+      }
+    }
+    ```
+
+- **Error response:** User already exists with the specified email
+  * **Status Code:** 500
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    {
+      "title": "User already exists",
+      "message": "User already exists",
+      "errors": {
+        "email": "User with that email already exists"
+    },
+    }
+    ```
+
+- **Error response:** Body validation errors
+  * **Status Code:** 400
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    {
+      "title": "Validation error",
+    "message": "Validation error",
+    "errors": {
+        "firstName": "First Name is required" || "Name must be at least 2 characters long." || "Name cannot be longer than 30 characters.",
+        "lastName": "Last Name is required" || "Name must be at least 2 characters long." || "Name cannot be longer than 75 characters.",
+        "email": "Email is required" || "Please provide a valid email.",
+        "password": "Password is required" || "Password must be at least 6 characters."
+    },
+    }
+    ```
+
 
 ### Logout User
-   DELETE `/api/session`
+- **Purpose:** Log out user
+- **Require Authentication:** false
+- **Request:**
+  * **Method:** DELETE
+  * **URL:** `/api/session`
+  * **Headers:** none
+  * **Body:** none
+
+- **Successful Response:**
+  * **Status Code:** 200
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    {
+      "message": "success"
+    }
+    ```
 
 ## Entries
 ### Get all entries for a User
