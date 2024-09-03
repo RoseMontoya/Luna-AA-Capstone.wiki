@@ -1,6 +1,10 @@
 # Frontend Routes
-### Landing Page
+### Landing/Home Page
    `/`
+### Login Page
+   `/login`
+### Signup Page
+   `/signup`
 ### All entries
    `/entries`
 ### entry details
@@ -8,13 +12,127 @@
 ### Create new entry
    `/entries/new`
 ### edit entry
-   `/entries/:entriesId` (i want editing to be enable where the info in being showed. Just like editing is being unlocked. but will change to `/entries/:entriesId/edit` if necessary)
-
+   `/entries/:entriesId/edit`
+### All Activities Page
+   `/activities`
+### All Levels Page
+   `/levels`
 
 # Backend 
+## Session/User
+### Login User
+- **Request:**
+  * **Method:** POST
+  * **URL:** `/api/session`
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    {
+      "email": "john.smith@gmail.com",
+      "password": "secret password"
+    }
+    ```
+
+- **Successful Response:**
+  * **Status Code:** 200
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Smith",
+        "email": "john.smith@gmail.com",
+      }
+    }
+    ```
+
+- **Error Response:** Invalid credentials
+  * **Status Code:** 401
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    {
+     "title": "Login failed",
+    "message": "Invalid credentials",
+    "errors": {
+        "credentials": "Invalid credentials"
+    },
+    }
+    ```
+
+- **Error response:** Body validation errors
+  * **Status Code:** 400
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    {
+      "title": "Validation error",
+      "message": "Validation error",
+      "errors": {
+        "email": "Email is required",
+        "password": "Password is required"
+    },
+    }
+    ```
+
+
+### Restore User
+     - **Request:**
+  * **Method:** GET
+  * **URL:** `/api/session`
+  * **Body:** none
+
+- **Successful Response:** when there is a logged in user
+  * **Status Code:** 200
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Smith",
+        "email": "john.smith@gmail.com",
+      }
+    }
+    ```
+
+- **Successful Response:** when there is no logged in user
+  * **Status Code:** 200
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    {
+      "user": null
+    }
+    ```
+
+### Sign up User
+   POST `/api/users`
+
+### Logout User
+   DELETE `/api/session`
+
 ## Entries
-### Get all entries
-   GET `/api/entries`
+### Get all entries for a User
+   GET `/api/users/:userId/entries`
+
+### Get all entries for today for a user
+   GET `/api/users/:userId/today`
 
 ### Get an entry by id
    GET `/api/entries/:entriesId`
@@ -28,6 +146,9 @@
 ### Delete an entry
    DELETE `/api/entries/:entriesId`
 
+## Icons
+### Get all icons
+   GET `/api/icons`
 
 ## Activities
 ### Get all activities
@@ -42,15 +163,6 @@
 ### Delete an activity
    DELETE `/api/activities/:activityId`
 
-### Get all activities by entriesId
-   GET `/api/entries/:entriesId/activities`
-
-### Create a new instance of an activity by entriesId
-   POST `/api/entries/:entriesId/activities`
-  
-### Delete a new instance of an activity by entriesId
-   PUT `/api/entries/:entriesId/activities`
-
 ## Levels
 ### Get all levels
    GET `/api/levels`
@@ -63,15 +175,3 @@
 
 ### Delete an level
    DELETE `/api/levels/:levelId`
-
-### Get all levels by entriesId
-   GET `/api/entries/:entriesId/levels`
-
-### Create a new instance of a level by entriesId
-   POST `/api/entries/:entriesId/levels`
-
-### Edit level by entry id
-   PUT `/api/entries/:entriesId/levels/levelId`
-  
-### Delete an instance of a level by entriesId
-   PUT `/api/entries/:entriesId/activities/:activityId`
