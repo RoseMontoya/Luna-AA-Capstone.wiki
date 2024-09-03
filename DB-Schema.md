@@ -1,3 +1,3 @@
 # DB Schema
 
-<img width="754" alt="Screenshot 2024-08-20 at 10 50 45 AM" src="https://github.com/user-attachments/assets/f4278c40-c8b6-463e-a7e2-c4b877eca621">
+<img width="730" alt="luna-db-schema" src="https://github.com/user-attachments/assets/0559cc87-bde3-49fe-b084-b344b9280871">
