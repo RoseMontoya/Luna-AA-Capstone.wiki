@@ -247,14 +247,12 @@
           { "entryId": 33, "levelId": 9, "rating": 4, "createdAt": "2024-09-03T02:14:33.714Z" },
           { "entryId": 33, "levelId": 10, "rating": 3, "createdAt": "2024-09-03T02:14:33.714Z" }
         ],
-        "date": "Monday, Sep 2",
         "datetime": "2024-09-03T02:13:00.000Z",
         "iconId": 9,
         "id": 33,
         "mood": "Okay",
         "note": "Had an amazing dinner with Ben. Feeling lucky to have such a supportive partner.",
         "overallMood": 3,
-        "time": "7:13 PM",
         "userId": 4
       },
     ]
@@ -286,14 +284,12 @@
           { "entryId": 33, "levelId": 6, "rating": 4, "createdAt": "2024-09-03T02:14:33.714Z" },
           { "entryId": 33, "levelId": 7, "rating": 4, "createdAt": "2024-09-03T02:14:33.714Z" },
         ],
-        "date": "Monday, Sep 2",
         "datetime": "2024-09-03T02:13:00.000Z",
         "iconId": 9,
         "id": 33,
         "mood": "Okay",
         "note": "Had an amazing dinner with Ben. Feeling lucky to have such a supportive partner.",
         "overallMood": 3,
-        "time": "7:13 PM",
         "userId": 4
       },
     ]
@@ -324,43 +320,298 @@
           { "entryId": 33, "levelId": 6, "rating": 4, "createdAt": "2024-09-03T02:14:33.714Z" },
           { "entryId": 33, "levelId": 7, "rating": 4, "createdAt": "2024-09-03T02:14:33.714Z" },
         ],
-        "date": "Monday, Sep 2",
         "datetime": "2024-09-03T02:13:00.000Z",
         "iconId": 9,
         "id": 33,
         "mood": "Okay",
         "note": "Had an amazing dinner with Ben. Feeling lucky to have such a supportive partner.",
         "overallMood": 3,
-        "time": "7:13 PM",
         "userId": 4
       }
     ```
 
 ### Create a new entry
-   POST `/api/entries`
+- **Purpose:** Creates a new entry for a user
+- **Require Authentication:** true
+- *Require proper authorization*
+- **Request:**
+  * **Method:** POST
+  * **URL:** `/api/entries`
+  * **Body:**
+  ```json
+  {
+    "activities": [24, 25, 19],
+    "datetime": "Wed Sep 04 2024 10:22:22 GMT-0700 (Pacific Daylight Time)",
+    "iconId": 4,
+    "levels": [
+      { "levelId": 6, "rating": 8 },
+      { "levelId": 7, "rating": 8 },
+      { "levelId": 8, "rating": 6 },
+      { "levelId": 9, "rating": 8 },
+      { "levelId": 10, "rating": 8 }
+    ],
+    "mood": "Determined",
+    "note": "I am going to work really hard and get an amazing job!",
+    "overallMood": "8"
+  }
+  ```
+
+- **Successful Response:**
+  * **Status Code:** 201
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    {
+    "EntryActivities": [
+      { "entryId": 35, "activityId": 19 },
+      { "entryId": 35, "activityId": 24 },
+      { "entryId": 35, "activityId": 25 }
+    ],
+    "EntryLevels": [
+      { "entryId": 35, "levelId": 6, "rating": 8, "createdAt": "2024-09-04T17:23:35.587Z" },
+      { "entryId": 35, "levelId": 7, "rating": 8, "createdAt": "2024-09-04T17:23:35.587Z" },
+    ],
+    "createdAt": "2024-09-04T17:23:35.570Z",
+    "datetime": "2024-09-04T17:22:22.032Z",
+    "iconId": 4,
+    "id": 35,
+    "mood": "Determined",
+    "note": "I am going to work really hard and get an amazing job!",
+    "overallMood": 8,
+    "updatedAt": "2024-09-04T17:23:35.570Z",
+    "userId": 4
+    }
+    ```
 
 ### edit an entry
-   PUT `/api/entries/:entriesId`
+- **Purpose:** Edits a previous entry from a user
+- **Require Authentication:** true
+- *Require proper authorization*
+- **Request:**
+  * **Method:** PUT
+  * **URL:** `/api/entries/:entriesId`
+  * **Body:**
+  ```json
+  {
+    "activities": [24, 25, 19],
+    "datetime": "2024-09-04 10:22",
+    "iconId": 4,
+    "levels": [
+      { "levelId": 6, "rating": 8 },
+      { "levelId": 7, "rating": 8 },
+      { "levelId": 8, "rating": 6 },
+      { "levelId": 9, "rating": 8 },
+      { "levelId": 10, "rating": 8 }
+    ],
+    "mood": "Determined",
+    "note": "I am going to work really hard and get an amazing job!",
+    "overallMood": "8"
+  }
+  ```
+
+- **Successful Response:**
+  * **Status Code:** 200
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    {
+    "EntryActivities": [
+      { "entryId": 35, "activityId": 19 },
+      { "entryId": 35, "activityId": 24 },
+      { "entryId": 35, "activityId": 25 }
+    ],
+    "EntryLevels": [
+      { "entryId": 35, "levelId": 6, "rating": 8, "createdAt": "2024-09-04T17:23:35.587Z" },
+      { "entryId": 35, "levelId": 7, "rating": 8, "createdAt": "2024-09-04T17:23:35.587Z" },
+    ],
+    "createdAt": "2024-09-04T17:23:35.570Z",
+    "datetime": "2024-09-04T17:22:22.032Z",
+    "iconId": 4,
+    "id": 35,
+    "mood": "Determined",
+    "note": "I am going to work really hard and get an amazing job!",
+    "overallMood": 8,
+    "updatedAt": "2024-09-04T17:23:35.570Z",
+    "userId": 4
+    }
+    ```
 
 ### Delete an entry
-   DELETE `/api/entries/:entriesId`
+- **Purpose:** Deletes a previous entry
+- **Require Authentication:** true
+- _Require proper authorization_
+- **Request:**
+
+  - **Method:** DELETE
+  - **URL:** `/api/entries/:entriesId`
+  - **Body:** none
+
+- **Successful Response:**
+
+  - **Status Code:** 200
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+
+    ```json
+    {
+      "message": "Success"
+    }
+    ```
 
 ## Icons
 ### Get all icons
-   GET `/api/icons`
+- **Purpose:** Returns all icons
+- **Require Authentication:** true
+- _Require proper authorization_
+- **Request:**
+
+  - **Method:** GET
+  - **URL:** `/api/icons`
+  - **Body:** none
+
+- **Successful Response:**
+
+  - **Status Code:** 200
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+
+    ```json
+    [
+      {
+        "createdAt": "2024-09-02T22:42:48.336Z",
+        "description": "Laugh beam face",
+        "id": 1,
+        "name": "FaRegFaceLaughBeam",
+        "updatedAt": "2024-09-02T22:42:48.336Z"
+      },
+    ]
+    ```
 
 ## Activities
 ### Get all activities
-   GET `/api/activities`
+- **Purpose:** Returns all activities that belong to a user.
+- **Require Authentication:** true
+- _Require proper authorization_
+- **Request:**
+
+  - **Method:** GET
+  - **URL:** `/api/activities`
+  - **Body:** none
+
+- **Successful Response:**
+
+  - **Status Code:** 200
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+  ```json
+  [
+    {
+      "deactivated": false,
+      "iconId": 37,
+      "id": 25,
+      "name": "Work",
+      "userId": 4
+    }
+  ]
+  ```
 
 ### Create a new activity 
-   POST `/api/activities`
+- **Purpose:** Creates and return a new activity.
+- **Require Authentication:** true
+- _Require proper authorization_
+- **Request:**
+
+  - **Method:** POST
+  - **URL:** `/api/activities`
+  - **Body:**
+  ```json
+  {
+    "iconId": 34,
+    "id": undefined,
+    "name": "school"
+  }
+  ```
+
+- **Successful Response:**
+
+  - **Status Code:** 201
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+  ```json
+    {
+      "createdAt": "2024-09-04T18:21:06.665Z",
+      "deactivated": false,
+      "iconId": 34,
+      "id": 77,
+      "name": "school",
+      "updatedAt": "2024-09-04T18:21:06.665Z",
+      "userId": 4
+    }
+  ```
 
 ### Edit an activity
-   PUT `/api/activities/:activityId`
+- **Purpose:** Update and returns an activity
+- **Require Authentication:** true
+- _Require proper authorization_
+- **Request:**
+
+  - **Method:** PUT
+  - **URL:** `/api/activities/:activityId`
+  - **Body:**
+  ```json
+  {
+    "iconId": 34,
+    "id": 77,
+    "name": "school"
+  }
+  ```
+
+- **Successful Response:**
+
+  - **Status Code:** 201
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+  ```json
+    {
+      "deactivated": false,
+      "iconId": 34,
+      "id": 77,
+      "name": "school",
+      "userId": 4
+    }
+  ```
 
 ### Delete an activity
-   DELETE `/api/activities/:activityId`
+- **Purpose:** Deletes an activity
+- **Require Authentication:** true
+- _Require proper authorization_
+- **Request:**
+
+  - **Method:** DELETE
+  - **URL:** `/api/activities/:activityId`
+  - **Body:** none
+
+- **Successful Response:**
+
+  - **Status Code:** 200
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+
+    ```json
+    {
+      "message": "Success"
+    }
+    ```
 
 ## Levels
 ### Get all levels
