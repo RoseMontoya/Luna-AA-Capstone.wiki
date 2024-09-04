@@ -31,38 +31,63 @@
 
 ## Entry
 ### Creating a new entry
-* As a logged-in user, I should be able to add a new entry for the current day, or for a previous day, so that I can keep track of my trackers.
+* As a logged-in user, I should be able to add a new entry for the current day, or for a previous day, so that I can keep track of my life.
    * I want to easily find where I can add a new entry.
-   * I want the flexibility to choose if it is a single marker (like went on walk, took medication, ate sugar) or if it's a scale (happiness level, overall anxiety, energy).
-   * I want the ability to customize the colors of markers, or chose from preset themes.
+   * I want the flexibility to choose as many activities as I want and the freedom to add or exclude level ratings.
+   * I want the ability to add, edit or delete an activity or level while creating an entry.
 
 ### Updating an entry
 * As a logged-in user, I want to be able to modify a past entry, so I can keep on top of any changes that might have occurred.
   * I should be able to easily where to edit each entry 
-  * I should be able to add and remove trackers
+  * I should be able to add and remove activities
+  * I should be able change a level's rating
 
 ### Viewing an entry
 * As a logged-in user, I should be able to view all past entries, so that I can reflect and analysis how my trackers have been over time.
-  * I should be able to see all trackers associated with entry
+  * I should be able to see all activities and levels associated with entry
+  * I should be able to see today's entries, all entries, or a single entry
 
 ### Delete an entry
 * As a logged-in user, I should be able to delete any of my entries I no longer want, so I can remove anything that isn't relevant.  
 
-
-## Tracker 
-### Create a Tracker
+## Activity 
+### Create an Activity
 * As a logged-in user, I should be able to add a new item to keep track of, so that I have the flexibly to track the things that are important to me. 
-  * I should be able to choose an icon and color for the tracker
-  * I should be able to name the tracker
+  * I should be able to choose an icon
+  * I should be able to name the activity
 
-### Edit a Tracker
-* As a logged-in user, I should be able to change the name, icon or color of a tracker.
-  * It should be clear where I do this
-  * when hovering over which tracker I would like to modify, I should be given choices of what I can modify. 
+### Edit an Activity
+* As a logged-in user, I should be able to change the name or icon of an activity.
+  * I should be able to edit an activity when editing an entry or from the activities page.
+  * I should be able to choose a different icon or rename activity.
 
-### View Trackers
-* As a logged-in user, I should be able to see what trackers I currently have, so that I can use on my entries.
+### View Activities
+* As a logged-in user, I should be able to see what activities I currently have, so that I can use on my entries.
+  * When creating or editing an editing an entry, I should be able to see all the activities I could add. 
+  * There should be a page that makes it easy to view all of the activities I have.
 
-### Delete Trackers
-* As a logged-in user, I should be able to delete any trackers that no longer matter or apply to me. 
-  * When I delete a tracker, it should still keep all past usage of the tracker
+### Delete Activities
+* As a logged-in user, I should be able to delete any activities that no longer matter or apply to me. 
+  * When I delete an activity, it removes from any past entries where it is used.
+  * I should be warned when trying to delete an activity, so I don't delete an activity I don't want to.
+
+## Level 
+### Create a Level
+* As a logged-in user, I should be able to add a new item to keep track of, so that I have the flexibly to track the things that are important to me. 
+  * I should be able to name the level I want to be able to rating and keep track of.
+  * I should be able to create a level when creating or editing an entry, or separately on a levels page. 
+
+### Edit an Level
+* As a logged-in user, I should be able to edit a levels information.
+  * I should be able to edit a level when editing an entry or from the levels page.
+  * I should be able to rename a level.
+
+### View Levels
+* As a logged-in user, I should be able to see what levels I currently have, so that I can use on my entries.
+  * When creating or editing an editing an entry, I should be able to see all the levels I could add a rating to. 
+  * There should be a page that makes it easy to view all of the levels I have.
+
+### Delete Levels
+* As a logged-in user, I should be able to delete any levels that no longer matter or apply to me. 
+  * When I delete a level, it removes from any past entries where it is used.
+  * I should be warned when trying to delete a level, so I don't delete an level I don't want to.
