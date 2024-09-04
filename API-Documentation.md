@@ -615,13 +615,124 @@
 
 ## Levels
 ### Get all levels
-   GET `/api/levels`
+- **Purpose:** Returns all levels that belong to a user.
+- **Require Authentication:** true
+- _Require proper authorization_
+- **Request:**
+
+  - **Method:** GET
+  - **URL:** `/api/levels`
+  - **Body:** none
+
+- **Successful Response:**
+
+  - **Status Code:** 200
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+  ```json
+  [
+    {
+      "color": "#FFEA00",
+      "deactivated": false,
+      "id": 7,
+      "name": "Energy",
+      "updatedAt": "2024-09-02T22:42:48.381Z",
+      "userId": 4
+    },
+  ]
+  ```
 
 ### Create a new level
-   POST `/api/levels`
+- **Purpose:** Creates and return a new level.
+- **Require Authentication:** true
+- _Require proper authorization_
+- **Request:**
+
+  - **Method:** POST
+  - **URL:** `/api/levels`
+  - **Body:**
+  ```json
+  {
+    "name": "Pain"
+  }
+  ```
+
+- **Successful Response:**
+
+  - **Status Code:** 201
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+  ```json
+    {
+      "createdAt": "2024-09-04T18:21:06.665Z",
+      "color": "#FFEA00",
+      "deactivated": false,
+      "id": 23,
+      "name": "pain",
+      "updatedAt": "2024-09-02T22:42:48.381Z",
+      "userId": 4
+    }
+  ```
 
 ### Edit an level
-   PUT `/api/levels/:levelId`
+PUT `/api/levels/:levelId`
+- **Purpose:** Updates and returns a new level.
+- **Require Authentication:** true
+- _Require proper authorization_
+- **Request:**
+
+  - **Method:** PUT
+  - **URL:** `/api/levels/:levelId`
+  - **Body:**
+  ```json
+  {
+      "color": "#FFEA00",
+      "deactivated": false,
+      "id": 23,
+      "name": "pain",
+      "updatedAt": "2024-09-02T22:42:48.381Z",
+      "userId": 4
+  }
+  ```
+
+- **Successful Response:**
+
+  - **Status Code:** 200
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+  ```json
+    {
+      "color": "#FFEA00",
+      "deactivated": false,
+      "id": 23,
+      "name": "pain",
+      "updatedAt": "2024-09-02T22:42:48.381Z",
+      "userId": 4
+    }
+  ```
 
 ### Delete an level
-   DELETE `/api/levels/:levelId`
+- **Purpose:** Deletes a level
+- **Require Authentication:** true
+- _Require proper authorization_
+- **Request:**
+
+  - **Method:** DELETE
+  - **URL:** `/api/levels/:levelId`
+  - **Body:** none
+
+- **Successful Response:**
+
+  - **Status Code:** 200
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+
+    ```json
+    {
+      "message": "Successful"
+    }
+    ```
