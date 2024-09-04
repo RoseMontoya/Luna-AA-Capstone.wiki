@@ -214,13 +214,127 @@
 
 ## Entries
 ### Get all entries for a User
-   GET `/api/users/:userId/entries`
+- **Purpose:** Returns all of a user entries.
+- **Require Authentication:** true
+- *Require proper authorization*
+- **Request:**
+  * **Method:** GET
+  * **URL:** `/api/users/:userId/entries`
+  * **Body:** none
+
+- **Successful Response:**
+  * **Status Code:** 200
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    [
+      {
+        "EntryActivities": [
+          { "entryId": 33, "activityId": 18 },
+          { "entryId": 33, "activityId": 19 },
+          { "entryId": 33, "activityId": 24 },
+          { "entryId": 33, "activityId": 27 },
+          { "entryId": 33, "activityId": 28 },
+          { "entryId": 33, "activityId": 31 },
+          { "entryId": 33, "activityId": 32 }
+        ],
+        "EntryLevels": [
+          { "entryId": 33, "levelId": 6, "rating": 4, "createdAt": "2024-09-03T02:14:33.714Z" },
+          { "entryId": 33, "levelId": 7, "rating": 4, "createdAt": "2024-09-03T02:14:33.714Z" },
+          { "entryId": 33, "levelId": 8, "rating": 4, "createdAt": "2024-09-03T02:14:33.714Z" },
+          { "entryId": 33, "levelId": 9, "rating": 4, "createdAt": "2024-09-03T02:14:33.714Z" },
+          { "entryId": 33, "levelId": 10, "rating": 3, "createdAt": "2024-09-03T02:14:33.714Z" }
+        ],
+        "date": "Monday, Sep 2",
+        "datetime": "2024-09-03T02:13:00.000Z",
+        "iconId": 9,
+        "id": 33,
+        "mood": "Okay",
+        "note": "Had an amazing dinner with Ben. Feeling lucky to have such a supportive partner.",
+        "overallMood": 3,
+        "time": "7:13 PM",
+        "userId": 4
+      },
+    ]
+    ```
 
 ### Get all entries for today for a user
-   GET `/api/users/:userId/today`
+- **Purpose:** Returns all of a user's entries for the current day.
+- **Require Authentication:** true
+- *Require proper authorization*
+- **Request:**
+  * Method: GET
+  * URL: `/api/users/:userId/today`
+  * Body: none
+
+- **Successful Response:**
+  * **Status Code:** 200
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+    [
+      {
+        "EntryActivities": [
+          { "entryId": 33, "activityId": 18 },
+          { "entryId": 33, "activityId": 19 },
+        ],
+        "EntryLevels": [
+          { "entryId": 33, "levelId": 6, "rating": 4, "createdAt": "2024-09-03T02:14:33.714Z" },
+          { "entryId": 33, "levelId": 7, "rating": 4, "createdAt": "2024-09-03T02:14:33.714Z" },
+        ],
+        "date": "Monday, Sep 2",
+        "datetime": "2024-09-03T02:13:00.000Z",
+        "iconId": 9,
+        "id": 33,
+        "mood": "Okay",
+        "note": "Had an amazing dinner with Ben. Feeling lucky to have such a supportive partner.",
+        "overallMood": 3,
+        "time": "7:13 PM",
+        "userId": 4
+      },
+    ]
+    ```
 
 ### Get an entry by id
-   GET `/api/entries/:entriesId`
+- **Purpose:** Returns an entry by entry id.
+- **Require Authentication:** true
+- *Require proper authorization*
+- **Request:**
+  * Method: GET
+  * URL: `/api/entries/:entriesId`
+  * Body: none
+
+- **Successful Response:**
+  * **Status Code:** 200
+  * **Headers:**
+    * Content-Type: application/json
+  * **Body:**
+
+    ```json
+      {
+        "EntryActivities": [
+          { "entryId": 33, "activityId": 18 },
+          { "entryId": 33, "activityId": 19 },
+        ],
+        "EntryLevels": [
+          { "entryId": 33, "levelId": 6, "rating": 4, "createdAt": "2024-09-03T02:14:33.714Z" },
+          { "entryId": 33, "levelId": 7, "rating": 4, "createdAt": "2024-09-03T02:14:33.714Z" },
+        ],
+        "date": "Monday, Sep 2",
+        "datetime": "2024-09-03T02:13:00.000Z",
+        "iconId": 9,
+        "id": 33,
+        "mood": "Okay",
+        "note": "Had an amazing dinner with Ben. Feeling lucky to have such a supportive partner.",
+        "overallMood": 3,
+        "time": "7:13 PM",
+        "userId": 4
+      }
+    ```
 
 ### Create a new entry
    POST `/api/entries`
